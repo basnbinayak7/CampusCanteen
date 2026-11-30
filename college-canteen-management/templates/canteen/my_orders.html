@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% for order in orders %}
+<div class="card shadow-sm border-0 mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+            <h5>Order #{{ order.id }}</h5>
+            <span class="badge bg-dark">{{ order.get_status_display }}</span>
+        </div>
+        <p class="mb-1">
+            Type: {{ order.get_order_type_display }}
+            {% if order.order_type == 'DINE_IN' %}
+                | Table {{ order.table_number }}
+            {% endif %}
+        </p>
+        <p class="mb-1">Placed: {{ order.created_at }}</p>
+        {% for item in order.items.all %}
+            <p class="mb-1">
+                {{ item.food_item.name }} × {{ item.quantity }}
+                — ₹{{ item.subtotal }}
+            </p>
+        {% endfor %}
+        <hr>
+        <h5>Total: ₹{{ order.total_amount }}</h5>
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">You haven't placed any orders yet.</div>
+<a href="{% url 'menu' %}" class="btn btn-dark">Browse Menu</a>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+{% block title %}Home | Campus Canteen{% endblock %}
+{% block content %}
+<style>
+    .home-page {
+        color: #fff;
+    }
+
+    .hero-section {
+        position: relative;
+        overflow: hidden;
+        padding: 75px 45px;
+        border-radius: 26px;
+        background: linear-gradient(125deg, #29211b, #713b16 65%, #b45309);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-section::after {
+        content: "🍔";
+        position: absolute;
+        right: 6%;
+        top: 10%;
+        font-size: clamp(100px, 17vw, 210px);
+        opacity: 0.16;
+        transform: rotate(-12deg);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border: 1px solid rgba(255,255,255,.3);
+        background: rgba(255,255,255,.1);
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .hero-section h1 {
+        font-size: clamp(36px, 5vw, 58px);
+        line-height: 1.1;
+        font-weight: 850;
+        margin-bottom: 20px;
+    }
+
+    .hero-section h1 span {
+        color: #ffba49;
+    }
+
+    .hero-section p {
+        color: #f3e8dc;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 550px;
+    }
+
+    .hero-btn {
+        display: inline-block;
+        background: #f48c06;
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        padding: 14px 23px;
+        margin-top: 15px;
+        font-weight: 800;
+        transition: .2s ease;
+    }
+
+    .hero-btn:hover {
+        background: #ffba49;
+        color: #29211b;
+        transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+        display: inline-block;
+        color: white;
+        text-decoration: none;
+        padding: 14px 18px;
+        margin-top: 15px;
+        font-weight: 700;
+    }
+
+    .secondary-btn:hover {
+        color: #ffba49;
+    }
+
+    .section-heading {
+        font-weight: 850;
+        font-size: 29px;
+        color: #fff;
+    }
+
+    .section-subtitle {
+        color: #e5e5e5;
+    }
+
+    .feature-card {
+        height: 100%;
+        padding: 27px;
+        background: rgba(255,255,255,.96);
+        color: #292524;
+        border: 1px solid rgba(255,255,255,.6);
+        border-radius: 19px;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        background: #fff0d9;
+        border-radius: 16px;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .feature-card p {
+        color: #6b625b;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .home-cta {
+        padding: 30px;
+        border-radius: 20px;
+        background: #fff7ed;
+        color: #292524;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .home-cta h3 {
+        font-weight: 850;
+    }
+
+    @media (max-width: 576px) {
+        .hero-section {
+            padding: 42px 25px;
+        }
+
+        .hero-section::after {
+            right: 0;
+            top: 5%;
+            font-size: 100px;
+        }
+
+        .home-cta {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <!-- Hero section -->
+    <section class="hero-section mb-5">
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🍽️ YOUR CAMPUS FOOD DESTINATION
+            </div>
+
+            <h1>
+                Good Food.<br>
+                Great Campus <span>Moments.</span>
+            </h1>
+
+            <p>
+                Your favourite campus meals, all in one place.
+                Explore the menu, add your favourites to the cart,
+                and place your order with ease.
+            </p>
+
+            <a href="{% url 'menu' %}" class="hero-btn">
+                Explore Menu &nbsp; →
+            </a>
+
+            <a href="{% url 'cart' %}" class="secondary-btn">
+                🛒 View Cart
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-5">
+        <div class="mb-4">
+            <h2 class="section-heading">A Better Way to Enjoy Your Meals</h2>
+            <p class="section-subtitle mb-0">
+                Simple ordering, convenient choices, and delicious campus favourites.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🍕</div>
+                    <h3>Explore the Menu</h3>
+                    <p>
+                        Browse available food items, discover your favourites,
+                        and check prices before ordering.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Easy Ordering</h3>
+                    <p>
+                        Add items to your cart, adjust quantities,
+                        and review your total before checkout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Track Your Orders</h3>
+                    <p>
+                        View your previous orders and check their status
+                        after signing in.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="home-cta">
+        <div>
+            <h3 class="mb-2">Ready for something delicious?</h3>
+            <p class="text-secondary mb-0">
+                Your next campus favourite is waiting in the menu.
+            </p>
+        </div>
+
+        <a href="{% url 'menu' %}" class="hero-btn mt-0">
+            Order Now →
+        </a>
+    </section>
+
+</div>
+
+{% endblock %}
+

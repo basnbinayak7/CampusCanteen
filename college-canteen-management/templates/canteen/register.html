@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}Create Account | College Canteen{% endblock %}
+{% block content %}
+<style>
+    .register-wrapper {
+        min-height: 82vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+    }
+    .register-card {
+        width: 100%;
+        max-width: 480px;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    }
+    .register-header {
+        background: linear-gradient(135deg, #e85d04, #f48c06);
+        color: white;
+        padding: 28px 25px;
+        text-align: center;
+    }
+    .register-icon {
+        font-size: 42px;
+        margin-bottom: 5px;
+    }
+    .register-header h2 {
+        font-weight: 750;
+        margin: 5px 0;
+    }
+    .register-header p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 14px;
+    }
+    .register-body {
+        padding: 28px 32px 30px;
+    }
+    .register-body label {
+        font-weight: 600;
+        font-size: 14px;
+        color: #343a40;
+        margin-bottom: 7px;
+    }
+    .register-body input,
+    .register-body select {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d9dee5;
+        border-radius: 10px;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .register-body input:focus,
+    .register-body select:focus {
+        border-color: #f48c06;
+        box-shadow: 0 0 0 3px rgba(244, 140, 6, 0.15);
+    }
+    .register-field {
+        margin-bottom: 17px;
+    }
+    .register-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #e85d04, #f48c06);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .register-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(232, 93, 4, 0.25);
+    }
+    .register-footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #6c757d;
+    }
+    .register-footer a {
+        color: #e85d04;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+    .register-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+    .register-help {
+        color: #6c757d;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+    @media (max-width: 480px) {
+        .register-body {
+            padding: 24px 20px;
+        }
+    }
+</style>
+<div class="register-wrapper">
+    <div class="register-card">
+        <div class="register-header">
+            <div class="register-icon">🍽️</div>
+            <h2>Create Your Account</h2>
+            <p>Join the campus food ordering experience</p>
+        </div>
+        <div class="register-body">
+            <form method="post">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+                <div class="register-field">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <div class="register-error">{{ error }}</div>
+                    {% endfor %}
+                    <div class="register-help">
+                        Choose a username to log in to your account.
+                    </div>
+                </div>
+                <div class="register-field">
+                    <label for="{{ form.password1.id_for_label }}">
+                        Password
+                    </label>
+                    {{ form.password1 }}
+                    {% for error in form.password1.errors %}
+                        <div class="register-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="register-field">
+                    <label for="{{ form.password2.id_for_label }}">
+                        Confirm Password
+                    </label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}
+                        <div class="register-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="register-field">
+                    <label for="role">Account Type</label>
+                    <select name="role" id="role" required>
+                        <option value="" disabled
+                            {% if not request.POST.role %}selected{% endif %}>
+                            Select your role
+                        </option>
+                        <option value="STUDENT"
+                            {% if request.POST.role == "STUDENT" %}selected{% endif %}>
+                            Student
+                        </option>
+                        <option value="TEACHER"
+                            {% if request.POST.role == "TEACHER" %}selected{% endif %}>
+                            Staff
+                        </option>
+                    </select>
+                </div>
+                <button type="submit" class="register-btn">
+                    Create Account →
+                </button>
+            </form>
+            <div class="register-footer">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign in</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

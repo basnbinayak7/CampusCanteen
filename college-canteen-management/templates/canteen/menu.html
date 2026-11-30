@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% block title %}Our Menu | Campus Canteen{% endblock %}
+{% block content %}
+<style>
+    .menu-page {
+        padding: 25px 0 50px;
+    }
+
+    .menu-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .menu-heading .eyebrow {
+        color: #e85d04;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 3px;
+        font-size: 12px;
+    }
+
+    .menu-heading h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        color: #252525;
+        margin: 10px 0;
+    }
+
+    .menu-heading p {
+        color: #6c757d;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .menu-card {
+        height: 100%;
+        background: #fff;
+        border: 1px solid #f0ece8;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(40, 30, 20, 0.07);
+        transition: transform 0.25s ease,
+                    box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(40, 30, 20, 0.14);
+    }
+
+    .food-top {
+        height: 9px;
+        background: linear-gradient(90deg, #e85d04, #ffba08);
+    }
+
+    .food-content {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 9px);
+    }
+
+    .food-category {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 6px 12px;
+        background: #fff0e5;
+        color: #c44b00;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .food-name {
+        margin-top: 17px;
+        margin-bottom: 9px;
+        color: #292929;
+        font-size: 21px;
+        font-weight: 750;
+    }
+
+    .food-description {
+        color: #737373;
+        font-size: 14px;
+        line-height: 1.7;
+        flex-grow: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .food-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        padding-top: 17px;
+        border-top: 1px solid #f0ece8;
+    }
+
+    .food-price-label {
+        font-size: 11px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .food-price {
+        font-size: 24px;
+        font-weight: 800;
+        color: #e85d04;
+    }
+
+    .add-cart-btn {
+        border: none;
+        border-radius: 10px;
+        padding: 11px 15px;
+        background: #252525;
+        color: white;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .add-cart-btn:hover {
+        background: #e85d04;
+        color: white;
+    }
+
+    .menu-empty {
+        background: white;
+        border-radius: 18px;
+        padding: 45px 20px;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(40, 30, 20, 0.07);
+    }
+
+    .menu-empty h3 {
+        font-weight: 750;
+        margin: 15px 0 8px;
+    }
+
+    @media (max-width: 420px) {
+        .food-content {
+            padding: 18px;
+        }
+
+        .food-bottom {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="menu-page">
+
+    <div class="menu-heading">
+        <div class="eyebrow">Fresh • Tasty • Made for Campus</div>
+        <h1>Discover Our Menu</h1>
+        <p>
+            Your campus favourites, all in one place.
+            Choose your food and add it to your cart.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        {% for food in foods %}
+        <div class="col-sm-6 col-lg-4">
+
+            <div class="menu-card">
+                <div class="food-top"></div>
+
+                <div class="food-content">
+
+                    <span class="food-category">
+                        {{ food.category }}
+                    </span>
+
+                    <h2 class="food-name">{{ food.name }}</h2>
+
+                    <p class="food-description">
+                        {{ food.description|default:"A delicious campus favourite, freshly prepared for you." }}
+                    </p>
+
+                    <div class="food-bottom">
+
+                        <div>
+                            <div class="food-price-label">Price</div>
+                            <div class="food-price">
+                                ₹{{ food.price }}
+                            </div>
+                        </div>
+
+                        <form method="post"
+                              action="{% url 'add_to_cart' food.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="add-cart-btn">
+                                🛒 Add to Cart
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+        <div class="col-12">
+            <div class="menu-empty">
+                <div style="font-size: 48px;">🍽️</div>
+                <h3>Menu Coming Soon!</h3>
+                <p class="text-secondary mb-0">
+                    Our menu is being prepared. Please check back soon.
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Campus Canteen | Administration{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'canteen/css/custom_admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+    <div id="site-name">
+        <a href="{% url 'admin:index' %}">
+            🍽️ Campus Canteen
+            <span class="admin-subtitle">Administration Panel</span>
+        </a>
+    </div>
+{% endblock %}
+
+{% block welcome-msg %}
+    Welcome, <strong>{% firstof user.get_short_name user.username %}</strong>
+{% endblock %}

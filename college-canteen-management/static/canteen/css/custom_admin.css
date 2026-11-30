@@ -1,0 +1,431 @@
+```css
+:root {
+    --canteen-orange: #f48c06;
+    --canteen-orange-dark: #d97706;
+    --canteen-dark: #292524;
+    --canteen-light: #fff7ed;
+    --canteen-white: #ffffff;
+}
+
+
+#header {
+    background: var(--canteen-dark) !important;
+    color: var(--canteen-white) !important;
+    padding: 15px 24px !important;
+    border-bottom: 4px solid var(--canteen-orange) !important;
+}
+
+#header,
+#header * {
+    color: var(--canteen-white) !important;
+}
+
+#branding h1,
+#branding h1 a,
+#site-name,
+#site-name a {
+    color: var(--canteen-white) !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+}
+
+.admin-subtitle {
+    display: inline-block;
+    margin-left: 10px;
+    color: #ffba49 !important;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#header a:hover {
+    color: #ffba49 !important;
+}
+
+
+div.breadcrumbs {
+    background: #713f12 !important;
+    color: var(--canteen-white) !important;
+    padding: 13px 24px !important;
+}
+
+div.breadcrumbs,
+div.breadcrumbs a,
+div.breadcrumbs span {
+    color: var(--canteen-white) !important;
+}
+
+div.breadcrumbs a {
+    font-weight: 700 !important;
+    text-decoration: none;
+}
+
+div.breadcrumbs a:hover {
+    color: #ffba49 !important;
+}
+
+#content {
+    padding: 25px !important;
+}
+
+#content h1,
+#content h2,
+#content h3,
+#content h4,
+#content p,
+#content label,
+#content legend {
+    color: #ffffff !important;
+}
+
+#content h1 {
+    font-weight: 800 !important;
+    margin-bottom: 22px;
+}
+
+body,
+#content-main,
+#content-related,
+fieldset,
+.help,
+.helptext,
+.form-row,
+.aligned label {
+    color: #ffffff !important;
+}
+
+
+.module,
+#content-main .module,
+#content-related .module {
+    border: 1px solid #51443c !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: #292524 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    margin-bottom: 22px;
+}
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--canteen-orange) !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    padding: 13px 16px !important;
+}
+.module h2 a,
+.module caption a {
+    color: #ffffff !important;
+}
+
+.module table,
+.module td,
+.module th {
+    background-color: #292524 !important;
+    color: #ffffff !important;
+    border-color: #51443c !important;
+}
+
+.module a,
+#content-main .module a,
+#content-related .module a {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.module a:hover {
+    color: #ffba49 !important;
+}
+
+
+#result_list {
+    background: #292524 !important;
+    color: #ffffff !important;
+}
+
+#result_list thead th {
+    background: #713f12 !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    padding: 12px !important;
+    border-color: #51443c !important;
+}
+
+#result_list thead th a {
+    color: #ffffff !important;
+}
+
+#result_list tbody tr,
+#result_list tbody tr:nth-child(odd),
+#result_list tbody tr:nth-child(even) {
+    background: #292524 !important;
+    color: #ffffff !important;
+}
+
+#result_list tbody tr:hover {
+    background: #51443c !important;
+}
+
+#result_list td,
+#result_list th {
+    vertical-align: middle;
+    color: #ffffff !important;
+    border-color: #51443c !important;
+}
+
+#result_list td a,
+#result_list td a:link,
+#result_list td a:visited {
+    color: #ffba49 !important;
+    font-weight: 600;
+}
+
+#result_list td a:hover {
+    color: #ffffff !important;
+}
+
+#result_list input[type="checkbox"] {
+    accent-color: var(--canteen-orange);
+}
+
+
+a:link,
+a:visited {
+    color: #ffba49;
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button,
+button,
+.object-tools a {
+    background: var(--canteen-orange) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 9px 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover,
+button:hover,
+.object-tools a:hover {
+    background: var(--canteen-orange-dark) !important;
+    color: #ffffff !important;
+}
+
+.deletelink,
+a.deletelink,
+.submit-row a.deletelink {
+    background: #b91c1c !important;
+    color: #ffffff !important;
+    border-radius: 7px !important;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="search"],
+select,
+textarea {
+    background: #ffffff !important;
+    color: #292524 !important;
+    border: 1px solid #d6cec5 !important;
+    border-radius: 7px !important;
+    padding: 8px !important;
+    max-width: 100%;
+}
+
+select option {
+    background: #ffffff !important;
+    color: #292524 !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--canteen-orange) !important;
+    outline: 2px solid rgba(244, 140, 6, 0.25) !important;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--canteen-orange);
+}
+
+
+#changelist-search {
+    color: #ffffff !important;
+}
+
+#changelist-search input[type="text"],
+#changelist-search input[type="search"] {
+    min-height: 36px;
+}
+
+
+#changelist-filter {
+    border-radius: 10px !important;
+    overflow: hidden;
+    background: #292524 !important;
+    border: 1px solid #51443c !important;
+}
+
+#changelist-filter h2 {
+    background: var(--canteen-orange) !important;
+    color: #ffffff !important;
+    padding: 13px !important;
+}
+
+#changelist-filter h3 {
+    color: #ffba49 !important;
+    font-weight: 800 !important;
+}
+
+#changelist-filter ul,
+#changelist-filter li,
+#changelist-filter a,
+#changelist-filter p {
+    color: #ffffff !important;
+}
+
+#changelist-filter a:hover {
+    color: #ffba49 !important;
+}
+
+#changelist-filter li.selected a {
+    color: #ffba49 !important;
+    font-weight: 800 !important;
+}
+
+
+.paginator,
+.paginator a,
+.paginator span {
+    color: #ffffff !important;
+}
+
+.paginator a {
+    background: #51443c !important;
+    border-radius: 5px;
+    padding: 5px 9px;
+}
+
+.paginator a:hover {
+    background: var(--canteen-orange) !important;
+}
+
+.actions,
+.actions label,
+.actions span {
+    color: #ffffff !important;
+}
+
+.messagelist li {
+    border-radius: 8px !important;
+    padding: 12px 15px !important;
+    font-weight: 600;
+}
+
+.messagelist li.success {
+    background: #166534 !important;
+    color: #ffffff !important;
+}
+
+.messagelist li.warning {
+    background: #92400e !important;
+    color: #ffffff !important;
+}
+
+.messagelist li.error {
+    background: #991b1b !important;
+    color: #ffffff !important;
+}
+
+.inline-group,
+.inline-related {
+    background: #292524 !important;
+    color: #ffffff !important;
+    border-color: #51443c !important;
+}
+
+.inline-group table,
+.inline-related table,
+.inline-group td,
+.inline-group th {
+    color: #ffffff !important;
+    border-color: #51443c !important;
+}
+
+.inline-group .add-row a,
+.inline-group .tabular tr.add-row a {
+    color: #ffba49 !important;
+}
+
+.login {
+    background: #1c1917 !important;
+}
+
+.login #header {
+    background: var(--canteen-dark) !important;
+}
+
+.login #content {
+    background: #292524 !important;
+    border-radius: 12px;
+    color: #ffffff !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login #content h1,
+.login label {
+    color: #ffffff !important;
+}
+
+@media (max-width: 767px) {
+    #content {
+        padding: 12px !important;
+    }
+
+    #header {
+        padding: 12px !important;
+    }
+
+    #site-name a,
+    #branding h1 a {
+        font-size: 18px !important;
+    }
+
+    .admin-subtitle {
+        display: block;
+        margin: 5px 0 0;
+    }
+
+    #changelist-filter {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    #result_list {
+        font-size: 12px;
+    }
+}
+```

@@ -1,0 +1,373 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart | Campus Canteen{% endblock %}
+{% block content %}
+<style>
+    .cart-page {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .cart-heading {
+        color: white;
+        margin-bottom: 27px;
+    }
+
+    .cart-heading h1 {
+        font-size: clamp(30px, 4vw, 40px);
+        font-weight: 850;
+        margin-bottom: 8px;
+    }
+
+    .cart-heading p {
+        color: #e5e5e5;
+        margin-bottom: 0;
+    }
+
+    .cart-panel {
+        background: rgba(255,255,255,.98);
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.17);
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding: 20px 0;
+        border-bottom: 1px solid #eee7e0;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .cart-food-icon {
+        width: 65px;
+        height: 65px;
+        min-width: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #fff0d9;
+        font-size: 30px;
+    }
+
+    .cart-food-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .cart-food-info h3 {
+        font-size: 18px;
+        font-weight: 800;
+        color: #292524;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .cart-unit-price {
+        font-size: 14px;
+        color: #78716c;
+    }
+
+    .cart-subtotal {
+        font-size: 17px;
+        font-weight: 850;
+        color: #b45309;
+        white-space: nowrap;
+    }
+
+    .quantity-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .quantity-input {
+        width: 76px;
+        border: 1px solid #ded6cf;
+        border-radius: 8px;
+        padding: 7px;
+        text-align: center;
+    }
+
+    .update-btn {
+        background: #292524;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .update-btn:hover {
+        background: #44403c;
+    }
+
+    .cart-summary {
+        background: #fff7ed;
+        border: 1px solid #fed7aa;
+        border-radius: 16px;
+        padding: 23px;
+        height: fit-content;
+    }
+
+    .cart-summary h2 {
+        font-size: 21px;
+        font-weight: 850;
+        margin-bottom: 22px;
+        color: #292524;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin: 14px 0;
+        color: #57534e;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        border-top: 1px solid #fed7aa;
+        margin-top: 20px;
+        padding-top: 20px;
+        font-size: 21px;
+        font-weight: 850;
+        color: #9a3412;
+    }
+
+    .checkout-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: #f48c06;
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 14px;
+        text-decoration: none;
+        font-weight: 800;
+        margin-top: 22px;
+        transition: .2s;
+    }
+
+    .checkout-btn:hover {
+        background: #e85d04;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .continue-btn {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #92400e;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .continue-btn:hover {
+        color: #c2410c;
+    }
+
+    .empty-cart {
+        background: rgba(255,255,255,.98);
+        text-align: center;
+        padding: 60px 25px;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .empty-cart-icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .empty-cart h2 {
+        font-weight: 850;
+        color: #292524;
+    }
+
+    .empty-cart p {
+        color: #78716c;
+    }
+
+    @media (max-width: 576px) {
+        .cart-panel {
+            padding: 17px;
+        }
+
+        .cart-item {
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cart-food-icon {
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            font-size: 25px;
+        }
+
+        .cart-subtotal {
+            margin-left: 66px;
+        }
+    }
+</style>
+
+<div class="cart-page">
+
+    <div class="cart-heading">
+        <h1>🛒 Your Shopping Cart</h1>
+        <p>Review your favourites and get ready to enjoy your meal.</p>
+    </div>
+
+    {% if items %}
+
+        <div class="row g-4">
+
+            <!-- Cart items -->
+            <div class="col-lg-8">
+                <div class="cart-panel">
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h5 fw-bold mb-0">Your Items</h2>
+                        <span class="badge rounded-pill text-bg-warning">
+                            {{ items|length }} item{{ items|length|pluralize }}
+                        </span>
+                    </div>
+
+                    {% for item in items %}
+
+                        <div class="cart-item">
+
+                            <div class="cart-food-icon">🍽️</div>
+
+                            <div class="cart-food-info">
+                                <h3>{{ item.food.name }}</h3>
+
+                                <div class="cart-unit-price">
+                                    ₹{{ item.food.price }} per item
+                                </div>
+
+                                <form method="post"
+                                      action="{% url 'update_cart' item.food.id %}"
+                                      class="quantity-form">
+
+                                    {% csrf_token %}
+
+                                    <label class="visually-hidden"
+                                           for="quantity-{{ item.food.id }}">
+                                        Quantity
+                                    </label>
+
+                                    <input
+                                        class="quantity-input"
+                                        type="number"
+                                        id="quantity-{{ item.food.id }}"
+                                        name="quantity"
+                                        value="{{ item.quantity }}"
+                                        min="0"
+                                        max="99"
+                                        required
+                                    >
+
+                                    <button type="submit" class="update-btn">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                                <small class="text-secondary">
+                                    Enter 0 to remove this item.
+                                </small>
+                            </div>
+
+                            <div class="cart-subtotal">
+                                ₹{{ item.subtotal }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <div class="mt-4">
+                        <a href="{% url 'menu' %}"
+                           class="continue-btn text-start">
+                            ← Continue Shopping
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Order summary -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <strong>{{ items|length }}</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Order type</span>
+                        <strong>Campus pickup / dine-in</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span>₹{{ total }}</span>
+                    </div>
+
+                    <a href="{% url 'checkout' %}" class="checkout-btn">
+                        Proceed to Checkout →
+                    </a>
+
+                    <a href="{% url 'menu' %}" class="continue-btn">
+                        Add More Items
+                    </a>
+
+                    <p class="text-secondary small text-center mt-4 mb-0">
+                        Your total updates when you change quantities and press Update.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">🛒</div>
+
+            <h2>Your cart is waiting!</h2>
+
+            <p class="mt-2 mb-4">
+                Looks like you haven't added any delicious items yet.
+                Explore the menu and find something you love.
+            </p>
+
+            <a href="{% url 'menu' %}" class="checkout-btn"
+               style="max-width: 240px; margin: 0 auto;">
+                Explore the Menu →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

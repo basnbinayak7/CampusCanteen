@@ -1,0 +1,207 @@
+
+{% extends "base.html" %}
+{% block title %}Login | Campus Canteen{% endblock %}
+{% block content %}
+<style>
+    .login-wrapper {
+        min-height: 82vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, #e85d04, #f48c06);
+        color: white;
+        text-align: center;
+        padding: 30px 24px;
+    }
+
+    .login-icon {
+        font-size: 45px;
+        margin-bottom: 8px;
+    }
+
+    .login-header h2 {
+        font-weight: 750;
+        margin: 0 0 8px;
+    }
+
+    .login-header p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.92;
+    }
+
+    .login-body {
+        padding: 30px;
+    }
+
+    .login-body label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 7px;
+    }
+
+    .login-body input {
+        display: block;
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d9dee5;
+        border-radius: 10px;
+        background: white;
+        outline: none;
+        transition: 0.2s;
+    }
+
+    .login-body input:focus {
+        border-color: #f48c06;
+        box-shadow: 0 0 0 3px rgba(244, 140, 6, 0.15);
+    }
+
+    .login-field {
+        margin-bottom: 20px;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e85d04, #f48c06);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 16px rgba(232, 93, 4, 0.25);
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 22px;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .login-footer a {
+        color: #e85d04;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .login-error {
+        color: #dc3545;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+
+    @media (max-width: 480px) {
+        .login-body {
+            padding: 24px 20px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-header">
+            <div class="login-icon">🍽️</div>
+            <h2>Login</h2>
+            <p>Welcome back to Campus Canteen</p>
+        </div>
+
+        <div class="login-body">
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if next %}
+                {% if user.is_authenticated %}
+                    <div class="alert alert-warning">
+                        Your account does not have permission to access that page.
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="login-field">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="{{ form.username.id_for_label }}"
+                        value="{{ form.username.value|default:'' }}"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                    {% for error in form.username.errors %}
+                        <div class="login-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="login-field">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="{{ form.password.id_for_label }}"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    {% for error in form.password.errors %}
+                        <div class="login-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <input type="hidden" name="next" value="{{ next|default:'' }}">
+
+                <button type="submit" class="login-btn">
+                    Login →
+                </button>
+            </form>
+
+            <div class="login-footer">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create Account</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
